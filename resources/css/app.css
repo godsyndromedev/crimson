@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* ───────────────────────────────────────────────────────────
+   CRIMSON — dark-red minimalist design tokens
+   Red is used as *signal* only (CTAs, active state, key data).
+   Everything else stays monochrome zinc.
+   ─────────────────────────────────────────────────────────── */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+    /* surfaces */
+    --color-bg: #0a0a0b;
+    --color-surface: #121215;
+    --color-surface-2: #18181c;
+    --color-line: #26262c;
+    --color-line-2: #34343c;
+
+    /* text tiers */
+    --color-ink: #f4f4f5;
+    --color-muted: #a1a1aa;
+    --color-faint: #71717a;
+
+    /* crimson ramp (the accent) */
+    --color-crimson-300: #ff6b78;
+    --color-crimson-400: #f23b4c;
+    --color-crimson-500: #e11d2e;
+    --color-crimson-600: #b11226;
+    --color-crimson-700: #7a0c18;
+    --color-crimson-950: #2a070d;
+
+    /* semantic */
+    --color-win: #34d399;
+    --color-loss: #f23b4c;
+    --color-live: #ff3b3b;
+
+    /* game accents (used sparingly as dots/badges) */
+    --color-cs2: #f0b232;
+    --color-dota2: #d2422f;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-bg);
+        color: var(--color-muted);
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        background-color: var(--color-crimson-600);
+        color: #fff;
+    }
+
+    /* Slim, dark scrollbar */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line-2) transparent;
+    }
+    *::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    *::-webkit-scrollbar-thumb {
+        background: var(--color-line-2);
+        border-radius: 9999px;
+        border: 3px solid var(--color-bg);
+    }
+
+    h1, h2, h3, h4 {
+        color: var(--color-ink);
+        letter-spacing: -0.02em;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+/* ── Reusable utilities ───────────────────────────────────── */
+@utility text-balance {
+    text-wrap: balance;
+}
+
+/* Subtle grid texture for hero / section backgrounds */
+@utility bg-grid {
+    background-image:
+        linear-gradient(to right, color-mix(in oklab, var(--color-line) 60%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 60%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+}
+
+/* Crimson radial glow used behind the hero headline */
+@utility hero-glow {
+    background: radial-gradient(60% 70% at 50% 0%, color-mix(in oklab, var(--color-crimson-600) 32%, transparent), transparent 70%);
+}
+
+/* Card hover lift */
+@utility card-hover {
+    transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    &:hover {
+        border-color: var(--color-line-2);
+        transform: translateY(-2px);
+    }
+}
+
+/* Live pulse dot */
+@keyframes crimson-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.82); }
+}
+@utility animate-live {
+    animation: crimson-pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card-hover, .animate-live { transition: none; animation: none; }
+}
